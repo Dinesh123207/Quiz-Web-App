@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-hero.svg" width="100%" alt="Quiz-Web-App — Project Banner" />
+</p>
+
 # Quiz Web Application (Django)
 
 ## Detailed Summary
