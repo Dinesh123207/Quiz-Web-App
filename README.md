@@ -1,56 +1,43 @@
-# Django based quiz website
-> https://quiz-up-app.herokuapp.com/
+# Quiz Web Application (Django)
 
-![GitHub stars](https://img.shields.io/github/stars/varadbhogayata/QuizUp) 
-![GitHub forks](https://img.shields.io/github/forks/varadbhogayata/QuizUp)
-[![Maintenance](https://img.shields.io/badge/maintained-yes-green.svg)](https://github.com/varadbhogayata/music-player/commits/master)
-[![Website shields.io](https://img.shields.io/badge/website-up-yellow)](https://quiz-up-app.herokuapp.com/)
-[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://badges.mit-license.org)
+## Detailed Summary
 
-----
+Full-stack quiz web application built with **Django 3.0.8**, featuring user authentication (`authentication/`, `django-allauth`), crispy-forms UI, quiz creation/attempt management (`quiz/`, `QuizUp/`), SQLite local database (`db.sqlite3`), and Heroku deployment config (`Procfile`).
 
-## Installation 📦
+## Architecture / Flow Diagram
 
->pip install -r requirements.txt
-
-#### Clone
-
-- Clone this repo to your local machine.
-
-#### Run server locally
-
-```shell
-$ python manage.py runserver
+```mermaid
+flowchart LR
+  USER["Browser Client"] --> DJ["Django Server (manage.py / QuizUp)"]
+  DJ --> AUTH["Authentication (django-allauth / authentication/)"]
+  DJ --> QUIZ["Quiz Engine (quiz/)"]
+  DJ --> DB["SQLite / PostgreSQL (db.sqlite3)"]
+  DJ --> TPL["HTML Templates (templates/)"]
 ```
-> Go to localhost:8000
 
----
+## Process Flow
 
-## Features 📋
-⚡️ Sign Up and Sign In option.\
-⚡️ Google Sign Up and Sign In option.\
-⚡️ Play quiz, view leaderboard.
----
+```mermaid
+flowchart TD
+  A["1. User signs up / logs in via django-allauth"] --> B["2. Browses available quizzes"]
+  B --> C["3. Submits quiz answers via Django forms"]
+  C --> D["4. Backend scores attempt & persists result in database"]
+  D --> E["5. Renders score summary via Django templates"]
+```
 
-## Contributing 💡
+## Tech Stack
 
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Python, Django 3.0.8, `django-allauth`, `django-crispy-forms` |
+| **Security** | `argon2-cffi`, `django-environ` |
+| **Database** | SQLite (`db.sqlite3`) / Heroku PostgreSQL-ready |
+| **Deployment** | `Procfile` |
 
-#### Step 1
+## Getting Started
 
-- **Option 1**
-    - 🍴 Fork this repo!
-
-- **Option 2**
-    - 👯 Clone this repo to your local machine.
-
-
-#### Step 2
-
-- **Build your code** 🔨🔨🔨
-
-#### Step 3
-
-- 🔃 Create a new pull request.
-
-
-
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
